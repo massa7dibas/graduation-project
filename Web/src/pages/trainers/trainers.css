@@ -1,0 +1,152 @@
+/* =======================================================
+   Trainers Page — Premium Card Design
+   Extends hr-modern.css
+   ======================================================= */
+
+/* ─── Trainer cards grid ─────────────────────────────── */
+.trainer-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+/* ─── Individual trainer card ────────────────────────── */
+.trainer-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid var(--hr-sl-200);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15,23,42,.06);
+  transition: transform .28s ease, box-shadow .28s ease;
+  animation: hrFadeUp .48s cubic-bezier(.16,1,.3,1) both;
+}
+
+.trainer-card:nth-child(1) { animation-delay: .06s; }
+.trainer-card:nth-child(2) { animation-delay: .11s; }
+.trainer-card:nth-child(3) { animation-delay: .16s; }
+.trainer-card:nth-child(4) { animation-delay: .21s; }
+.trainer-card:nth-child(5) { animation-delay: .26s; }
+.trainer-card:nth-child(6) { animation-delay: .31s; }
+
+.trainer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 38px rgba(15,23,42,.12);
+}
+
+/* ─── Card gradient header ───────────────────────────── */
+.trainer-card-header {
+  padding: 1.2rem 1.3rem;
+  background: linear-gradient(135deg, #1e3a6e 0%, #1a56b0 100%);
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+}
+
+/* ─── Avatar ─────────────────────────────────────────── */
+.trainer-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(4px);
+  border: 2px solid rgba(255,255,255,.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: .01em;
+}
+
+.trainer-card-name-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.trainer-card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 .15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trainer-card-email {
+  font-size: .8rem;
+  color: rgba(255,255,255,.65);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Card body ──────────────────────────────────────── */
+.trainer-card-body {
+  padding: 1rem 1.3rem 1.1rem;
+}
+
+/* ─── Permission rows ────────────────────────────────── */
+.trainer-permissions {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.trainer-permission-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .55rem .75rem;
+  border-radius: 10px;
+  background: var(--hr-sl-50);
+  border: 1px solid var(--hr-sl-100);
+  transition: background .18s ease;
+}
+
+.trainer-permission-row:hover {
+  background: var(--hr-sl-100);
+}
+
+.permission-label {
+  font-size: .87rem;
+  font-weight: 600;
+  color: var(--hr-sl-600);
+}
+
+/* ─── Permission toggle buttons ──────────────────────── */
+.permission-toggle-btn {
+  all: unset;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  padding: .3rem .75rem;
+  border-radius: 7px;
+  transition: all .2s ease;
+  white-space: nowrap;
+  letter-spacing: .01em;
+}
+
+.permission-toggle-btn.is-enabled {
+  background: rgba(244,63,94,.09);
+  color: #be123c;
+  border: 1px solid rgba(244,63,94,.2);
+}
+.permission-toggle-btn.is-enabled:hover {
+  background: rgba(244,63,94,.16);
+}
+
+.permission-toggle-btn.is-disabled {
+  background: rgba(16,185,129,.09);
+  color: #047857;
+  border: 1px solid rgba(16,185,129,.2);
+}
+.permission-toggle-btn.is-disabled:hover {
+  background: rgba(16,185,129,.16);
+}

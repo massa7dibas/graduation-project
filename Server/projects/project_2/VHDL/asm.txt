@@ -1,0 +1,110 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity ASM is
+port (  CLK    : in  STD_LOGIC;
+        RESET  : in  STD_LOGIC;
+        S      : in  STD_LOGIC;
+        Data   : in  STD_LOGIC_VECTOR (31 downto 0);
+        Length : out STD_LOGIC_VECTOR (5 downto 0);
+        Done   : out STD_LOGIC);
+end ASM;
+
+architecture behavior of ASM is
+
+type state_name is (idle, load_check, test_bit, shift_word);
+
+signal present_state : state_name;
+signal future_state  : state_name;
+signal word_reg      : STD_LOGIC_VECTOR(31 downto 0);
+signal zero_count    : UNSIGNED(5 downto 0);
+signal best_count    : UNSIGNED(5 downto 0);
+
+constant all_one_word : STD_LOGIC_VECTOR(31 downto 0) := (others => '1');
+
+begin
+
+current_state_process : process(CLK, RESET)
+begin
+    if (RESET = '0') then
+        present_state <= idle;
+    elsif rising_edge(CLK) then
+        present_state <= future_state;
+    end if;
+end process;
+
+next_state_process : process(present_state, S, word_reg)
+begin
+    case present_state is
+        when idle =>
+            if (S = '1') then
+                future_state <= load_check;
+            else
+                future_state <= idle;
+            end if;
+
+        when load_check =>
+            if (word_reg = all_one_word) then
+                future_state <= idle;
+            else
+                future_state <= test_bit;
+            end if;
+
+        when test_bit =>
+            future_state <= shift_word;
+
+        when shift_word =>
+            future_state <= load_check;
+    end case;
+end process;
+
+output_state_process : process(CLK, RESET)
+begin
+    if (RESET = '0') then
+        word_reg   <= (others => '1');
+        zero_count <= (others => '0');
+        best_count <= (others => '0');
+        Length     <= (others => '0');
+        Done       <= '0';
+    elsif rising_edge(CLK) then
+        case present_state is
+            when idle =>
+                Done   <= '0';
+                Length <= STD_LOGIC_VECTOR(best_count);
+
+                if (S = '1') then
+                    word_reg   <= Data;
+                    zero_count <= (others => '0');
+                    best_count <= (others => '0');
+                end if;
+
+            when load_check =>
+                if (word_reg = all_one_word) then
+                    Done   <= '1';
+                    Length <= STD_LOGIC_VECTOR(best_count);
+                else
+                    Done <= '0';
+                end if;
+
+            when test_bit =>
+                if (word_reg(0) = '1') then
+                    zero_count <= (others => '0');
+                else
+                    zero_count <= zero_count + 1;
+                end if;
+
+            when shift_word =>
+                word_reg <= '1' & word_reg(31 downto 1);
+
+                if (zero_count > best_count) then
+                    best_count <= zero_count;
+                    Length     <= STD_LOGIC_VECTOR(zero_count);
+                else
+                    Length <= STD_LOGIC_VECTOR(best_count);
+                end if;
+        end case;
+    end if;
+end process;
+
+end behavior;

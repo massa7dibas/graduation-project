@@ -1,0 +1,7 @@
+node_modules/
+App/windows/runner/tools/ffmpeg/
+*.zip
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies

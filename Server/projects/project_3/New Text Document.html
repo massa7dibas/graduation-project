@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internova AI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef4ff, #f8fbff);
+      color: #1f2937;
+      line-height: 1.8;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #0f172a);
+      color: white;
+      padding: 50px;
+      border-radius: 24px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.25);
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .section {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .section h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+      font-size: 26px;
+      border-right: 5px solid #2563eb;
+      padding-right: 12px;
+    }
+
+    ul, ol {
+      padding-right: 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      padding: 20px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    code {
+      background: #eef2ff;
+      color: #1d4ed8;
+      padding: 3px 7px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 18px;
+      border-radius: 14px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin-top: 12px;
+    }
+
+    .login-box {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin: 5px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>Internova AI</h1>
+      <p>نظام ذكي متكامل لإدارة التدريب، الامتحانات، التقييم، وربط المتدربين مع المدربين والشركات.</p>
+    </div>
+
+    <div class="section">
+      <h2>نظرة عامة على المشروع</h2>
+      <p>
+        المشروع عبارة عن Monorepo يحتوي على ثلاث منصات رئيسية:
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Web</h3>
+          <p>React Pages خاصة بـ HR، Trainers، Exams، Companies.</p>
+        </div>
+
+        <div class="card">
+          <h3>Server</h3>
+          <p>Node.js + Express + MySQL باستخدام MVC و JWT Auth.</p>
+        </div>
+
+        <div class="card">
+          <h3>App</h3>
+          <p>Flutter App موحد للمتدربين والمدربين على Windows والموبايل.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Project Structure</h2>
+      <ul>
+        <li><code>Web/src/pages/hr</code> صفحات HRrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr</li>
+        <li><code>Web/src/pages/trainers</code> صفحات المدربين</li>
+        <li><code>Web/src/pages/exams</code> صفحات الامتحانات</li>
+        <li><code>Web/src/pages/companies</code> صفحات الشركات</li>
+        <li><code>Web/src/pages/auth</code> تسجيل الدخول وإنشاء الحساب واسترجاع كلمة المرور</li>
+        <li><code>Server/src/models</code> طبقة التعامل مع قاعدة البيانات</li>
+        <li><code>Server/src/controllers</code> منطق معالجة الطلبات</li>
+        <li><code>Server/src/routes</code> مسارات API</li>
+        <li><code>Server/src/config</code> إعدادات MySQL وإنشاء قاعدة البيانات</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Core Flow</h2>
+      <ol>
+        <li>المتدرب يقدم طلب من خلال الويب.</li>
+        <li>HR يرسل إيميل الامتحان والجدول.</li>
+        <li>المتدرب يقدم الامتحان على الويب.</li>
+        <li>الذكاء الاصطناعي يحلل العلامة والكود والسيرة الذاتية ويقترح Track.</li>
+        <li>HR يوافق أو يعدل ويعين المتدرب لمدرب.</li>
+        <li>التدريب يستمر داخل تطبيق Flutter.</li>
+        <li>التقييم النهائي يرجع إلى HR ولوحة الجامعة.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>Mobile vs Windows</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Mobile App</h3>
+          <p>مناسب للمتابعة اليومية مثل الشات، المكالمات، التذكيرات، والحضور.</p>
+        </div>
+
+        <div class="card">
+          <h3>Windows App</h3>
+          <p>مناسب للعمل الكامل مثل Coding Tasks، Stage Submissions، وإدارة التدريب.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Run Commands</h2>
+
+      <h3>1) Server - MySQL from XAMPP</h3>
+      <pre><code>cd Server
+npm install
+npm run dev</code></pre>
+
+      <p>اسم قاعدة البيانات ثابت:</p>
+      <p><code>Internova</code></p>
+
+      <p>السيرفر يقوم تلقائياً بإنشاء:</p>
+      <ul>
+        <li>Database باسم <code>Internova</code></li>
+        <li>Tables: users, companies, exams, exam_submissions, trainer_assignments</li>
+        <li>Seed Data لحسابات HR / Trainer / Trainee والشركات</li>
+        <li>دعم utf8mb4 لحل مشكلة ظهور النص العربي كـ <code>????</code></li>
+      </ul>
+
+      <p>ملف البيئة:</p>
+      <p><code>Server/.env</code> يتم نسخه تلقائياً من <code>.env.example</code></p>
+
+      <p>API Health:</p>
+      <p><code>http://localhost:4000/api/health</code></p>
+
+      <h3>2) Web</h3>
+      <pre><code>cd Web
+npm install
+npm run dev</code></pre>
+
+      <h3>3) Flutter App</h3>
+      <pre><code>cd App
+flutter pub get
+flutter run -d windows</code></pre>
+
+      <h3>Android</h3>
+      <pre><code>cd App
+flutter run -d android</code></pre>
+    </div>
+
+    <div class="section">
+      <h2>Default Seeded Login</h2>
+
+      <div class="login-box">
+        <span class="badge">HR</span>
+        <p><strong>Email:</strong> hr@internova.ai</p>
+        <p><strong>Password:</strong> 123456</p>
+      </div>
+
+      <div class="login-box">
+        <span class="badge">Trainer</span>
+        <p><strong>Email:</strong> trainer.mona@internova.ai</p>
+        <p><strong>Password:</strong> 123456</p>
+      </div>
+
+      <div class="login-box">
+        <span class="badge">Trainee</span>
+        <p><strong>Email:</strong> trainee.alaa@internova.ai</p>
+        <p><strong>Password:</strong> 123456</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Internova AI © 2026 - Smart Internship Management Platform
+  </footer>
+
+</body>
+</html>

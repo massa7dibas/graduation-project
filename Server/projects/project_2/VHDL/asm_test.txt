@@ -1,0 +1,106 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity asm_test is
+end asm_test;
+
+architecture behavior of asm_test is
+
+component ASM is
+port (  CLK    : in  STD_LOGIC;
+        RESET  : in  STD_LOGIC;
+        S      : in  STD_LOGIC;
+        Data   : in  STD_LOGIC_VECTOR (31 downto 0);
+        Length : out STD_LOGIC_VECTOR (5 downto 0);
+        Done   : out STD_LOGIC);
+end component;
+
+signal clk_tb    : STD_LOGIC := '0';
+signal reset_tb  : STD_LOGIC := '1';
+signal start_tb  : STD_LOGIC := '0';
+signal data_tb   : STD_LOGIC_VECTOR(31 downto 0) := (others => '0');
+signal length_tb : STD_LOGIC_VECTOR(5 downto 0);
+signal done_tb   : STD_LOGIC;
+
+constant clk_period : time := 2 ns;
+
+begin
+
+dut: ASM
+port map (
+    CLK    => clk_tb,
+    RESET  => reset_tb,
+    S      => start_tb,
+    Data   => data_tb,
+    Length => length_tb,
+    Done   => done_tb
+);
+
+clock_process : process
+begin
+    while now < 1300 ns loop
+        clk_tb <= '0';
+        wait for clk_period / 2;
+        clk_tb <= '1';
+        wait for clk_period / 2;
+    end loop;
+
+    wait;
+end process;
+
+test_process : process
+begin
+    reset_tb <= '0';
+    start_tb <= '0';
+    wait for 5 * clk_period;
+    reset_tb <= '1';
+    wait for clk_period;
+
+    data_tb <= "10011100010100001110011101010011";
+    start_tb <= '1';
+    wait for 2 * clk_period;
+    start_tb <= '0';
+    wait until done_tb = '1';
+    wait for clk_period / 2;
+    wait until done_tb = '0';
+    wait for clk_period;
+
+    data_tb <= "01110000001001011100001011111010";
+    start_tb <= '1';
+    wait for 2 * clk_period;
+    start_tb <= '0';
+    wait until done_tb = '1';
+    wait for clk_period / 2;
+    wait until done_tb = '0';
+    wait for clk_period;
+
+    data_tb <= "11111111111111111111111111111111";
+    start_tb <= '1';
+    wait for 2 * clk_period;
+    start_tb <= '0';
+    wait until done_tb = '1';
+    wait for clk_period / 2;
+    wait until done_tb = '0';
+    wait for clk_period;
+
+    data_tb <= "10010000100111110111010000000000";
+    start_tb <= '1';
+    wait for 2 * clk_period;
+    start_tb <= '0';
+    wait until done_tb = '1';
+    wait for clk_period / 2;
+    wait until done_tb = '0';
+    wait for clk_period;
+
+    data_tb <= "00000000000000000000000000000000";
+    start_tb <= '1';
+    wait for 2 * clk_period;
+    start_tb <= '0';
+    wait until done_tb = '1';
+    wait for clk_period / 2;
+
+    wait;
+end process;
+
+end behavior;

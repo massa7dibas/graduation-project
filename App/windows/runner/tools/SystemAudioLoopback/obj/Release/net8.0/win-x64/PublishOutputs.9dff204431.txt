@@ -1,0 +1,11 @@
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\SystemAudioLoopback.exe
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\SystemAudioLoopback.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\SystemAudioLoopback.deps.json
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\SystemAudioLoopback.runtimeconfig.json
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\SystemAudioLoopback.pdb
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.Asio.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.Core.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.Midi.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.Wasapi.dll
+C:\Users\TopNet\Desktop\GPG\GPG\App\build\windows\x64\runner\system_audio_loopback_publish\NAudio.WinMM.dll
